@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xanh SM Business — Bộ tài liệu luyện tập</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f8f6;
+    --surface: #ffffff;
+    --surface2: #f3f2ef;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --text: #1a1a18;
+    --text2: #5a5a57;
+    --text3: #8a8a86;
+    --blue-bg: #E6F1FB;
+    --blue-text: #042C53;
+    --blue-mid: #185FA5;
+    --green-bg: #EAF3DE;
+    --green-text: #3B6D11;
+    --amber-bg: #FAEEDA;
+    --amber-text: #854F0B;
+    --red-bg: #FCEBEB;
+    --red-text: #A32D2D;
+    --accent: #1D9E75;
+    --accent-light: #E1F5EE;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --surface: #252523;
+      --surface2: #2e2e2b;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.18);
+      --text: #f0efe8;
+      --text2: #a8a89f;
+      --text3: #6a6a62;
+      --blue-bg: #0c2540;
+      --blue-text: #B5D4F4;
+      --blue-mid: #85B7EB;
+      --green-bg: #173404;
+      --green-text: #C0DD97;
+      --amber-bg: #412402;
+      --amber-text: #FAC775;
+      --red-bg: #501313;
+      --red-text: #F7C1C1;
+      --accent: #1D9E75;
+      --accent-light: #04342C;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 34px; height: 34px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo svg { width: 18px; height: 18px; fill: white; }
+
+  .header-text h1 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .header-text p { font-size: 12px; color: var(--text3); }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    background: var(--surface2);
+    padding: 6px;
+    border-radius: 12px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 9px 14px;
+    font-size: 13px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 400;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.5); }
+
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.18s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin: 0 0 0.75rem;
+  }
+
+  /* Term cards */
+  .term-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 17px;
+    margin-bottom: 10px;
+  }
+
+  .term-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+
+  .term-def {
+    font-size: 13.5px;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: 8px;
+  }
+
+  .term-ex {
+    font-size: 12.5px;
+    color: var(--blue-mid);
+    font-style: italic;
+    line-height: 1.55;
+    padding: 8px 12px;
+    background: var(--blue-bg);
+    border-radius: 8px;
+    color: var(--blue-text);
+  }
+
+  /* Question cards */
+  .q-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 17px;
+    margin-bottom: 10px;
+  }
+
+  .q-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 10px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .q-hint {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    padding: 10px 12px;
+    background: var(--surface2);
+    border-radius: 8px;
+  }
+
+  .q-hint strong { font-weight: 600; color: var(--text); }
+
+  /* Script */
+  .script-block {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 17px;
+    margin-bottom: 12px;
+  }
+
+  .script-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .script-role {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 12px 0 4px;
+  }
+
+  .script-line {
+    font-size: 13.5px;
+    line-height: 1.6;
+    padding: 10px 13px;
+    border-radius: 8px;
+  }
+
+  .script-line.kh {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  .script-line.vt {
+    background: var(--blue-bg);
+    color: var(--blue-text);
+  }
+
+  /* Tips */
+  .tip-block {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 17px;
+    margin-bottom: 12px;
+  }
+
+  .tip-block-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .tip-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 9px;
+    align-items: flex-start;
+  }
+
+  .tip-icon {
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 28px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .ti-am { background: var(--amber-bg); color: var(--amber-text); }
+  .ti-pm { background: var(--blue-bg); color: var(--blue-text); }
+  .ti-rep { background: var(--green-bg); color: var(--green-text); }
+  .ti-ok { background: var(--green-bg); color: var(--green-text); }
+  .ti-no { background: var(--red-bg); color: var(--red-text); }
+
+  .tip-text { font-size: 13.5px; color: var(--text2); line-height: 1.6; }
+  .tip-text strong { font-weight: 600; color: var(--text); }
+
+  .info-box {
+    background: var(--blue-bg);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--blue-text);
+    line-height: 1.75;
+  }
+
+  .info-box strong { font-weight: 600; }
+
+  .progress-hint {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 1rem;
+  }
+
+  .prog-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+  }
+
+  .prog-week { font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; }
+  .prog-desc { font-size: 12.5px; color: var(--text2); line-height: 1.5; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 12px;
+    color: var(--text3);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    </div>
+    <div class="header-text">
+      <h1>Xanh SM Business — Training Kit</h1>
+      <p>Bộ tài liệu luyện tập cho nhân viên mới</p>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('terms', this)">Từ điển thuật ngữ</button>
+    <button class="tab-btn" onclick="switchTab('questions', this)">Câu hỏi luyện nói</button>
+    <button class="tab-btn" onclick="switchTab('scripts', this)">Kịch bản thực tế</button>
+    <button class="tab-btn" onclick="switchTab('tips', this)">Mẹo hỗ trợ</button>
+  </div>
+
+  <!-- TAB 1: TỪ ĐIỂN -->
+  <div id="tab-terms" class="panel active">
+    <p class="section-label">10 thuật ngữ cốt lõi cần nhớ</p>
+
+    <div class="term-card">
+      <div class="term-name">Xanh SM Business / Tài khoản doanh nghiệp</div>
+      <div class="term-def">Tài khoản đặt xe dùng chung cho toàn bộ nhân viên công ty — chi phí tự động ghi nhận vào tài khoản công ty, không cần nhân viên tự trả rồi hoàn ứng.</div>
+      <div class="term-ex">Nói được: "Thay vì mỗi nhân viên tự đặt xe và xuất hóa đơn riêng, bây giờ công ty có 1 tài khoản chung, quản lý dễ hơn nhiều."</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">B2B (Business to Business)</div>
+      <div class="term-def">Bán sản phẩm/dịch vụ cho doanh nghiệp, không phải cá nhân. Đây là mô hình của vị trí này — khách hàng là công ty, người quyết định là admin/HR/kế toán.</div>
+      <div class="term-ex">Nói được: "Em đang làm B2B, tức là em tiếp cận công ty, không phải người dùng cá nhân."</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Triển khai / Onboarding</div>
+      <div class="term-def">Quá trình hướng dẫn doanh nghiệp mở tài khoản, cài đặt và bắt đầu sử dụng dịch vụ lần đầu.</div>
+      <div class="term-ex">Nói được: "Tuần này em đang triển khai cho 2 khách mới — hướng dẫn họ tạo tài khoản và thêm nhân viên vào."</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Đối soát / Reconciliation</div>
+      <div class="term-def">Kiểm tra lại toàn bộ chi phí sử dụng xe trong kỳ — so sánh số liệu thực tế với hóa đơn, tìm sai lệch nếu có.</div>
+      <div class="term-ex">Nói được: "Cuối tháng kế toán khách hay hỏi đối soát — mình cần xuất bảng kê chi tiết cho họ."</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Bảng kê chi tiết</div>
+      <div class="term-def">Danh sách liệt kê từng chuyến xe — nhân viên nào đặt, ngày giờ, tuyến đường, chi phí. Kế toán cần để hạch toán.</div>
+      <div class="term-ex">Nói được: "Anh/chị cần em gửi bảng kê không? Em xuất file Excel theo tháng được ạ."</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">CSKH — Chăm sóc khách hàng / After-sales</div>
+      <div class="term-def">Theo dõi, hỗ trợ khách sau khi đã triển khai — đảm bảo họ dùng dịch vụ ổn định, xử lý vấn đề phát sinh.</div>
+      <div class="term-ex">Nói được: "Khách này đã triển khai 2 tháng rồi, mình cần gọi CSKH định kỳ tháng này."</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Ký mới / Gia hạn / Điều chỉnh hợp đồng</div>
+      <div class="term-def">Ký mới = khách lần đầu. Gia hạn = hết hạn hợp đồng, tiếp tục dùng. Điều chỉnh = thay đổi điều khoản (thêm nhân viên, thay đổi hạn mức...).</div>
+      <div class="term-ex">Nói được: "Khách này hợp đồng hết tháng 6, mình cần chủ động liên hệ gia hạn trước 2 tuần."</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Admin / HR / Kế toán (phía khách)</div>
+      <div class="term-def">3 đầu mối thường gặp nhất: Admin/HR = người quản lý tài khoản, thêm/xóa nhân viên. Kế toán = người hỏi về hóa đơn, bảng kê, đối soát.</div>
+      <div class="term-ex">Nói được: "Việc tạo tài khoản mình làm với HR, còn vấn đề hóa đơn mình chuyển sang kế toán."</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Hạn mức / Limit</div>
+      <div class="term-def">Số tiền tối đa công ty khách cho phép dùng trong kỳ (tháng/quý). Khi gần hết hạn mức cần báo để nâng hoặc xử lý.</div>
+      <div class="term-ex">Nói được: "Công ty này set hạn mức 50 triệu/tháng, tuần 3 đã dùng 45 triệu rồi, mình cần báo họ."</div>
+    </div>
+
+    <div class="term-card">
+      <div class="term-name">Phối hợp nội bộ</div>
+      <div class="term-def">Làm việc với các bộ phận khác trong Xanh SM (kế toán nội bộ, vận hành, CSKH) để xử lý yêu cầu của khách mà mình không tự giải quyết được.</div>
+      <div class="term-ex">Nói được: "Vấn đề hóa đơn này mình phải phối hợp với kế toán nội bộ, không tự xử lý được."</div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CÂU HỎI LUYỆN NÓI -->
+  <div id="tab-questions" class="panel">
+    <p class="section-label">Câu hỏi luyện nói — người thân hỏi, mình trả lời</p>
+
+    <div class="q-card">
+      <div class="q-label">Khởi động — nói về bản thân</div>
+      <div class="q-text">"Em làm gì ở công ty Xanh SM? Khách hàng của em là ai?"</div>
+      <div class="q-hint"><strong>Mục tiêu:</strong> nói được — "Em tư vấn và triển khai tài khoản đặt xe cho các công ty. Khách của em là bộ phận HR hoặc admin của doanh nghiệp."</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Thuật ngữ cơ bản</div>
+      <div class="q-text">"Tài khoản doanh nghiệp Xanh SM khác gì tài khoản cá nhân?"</div>
+      <div class="q-hint"><strong>Mục tiêu:</strong> giải thích được — 1 tài khoản chung cho nhiều nhân viên, chi phí ghi vào công ty, không cần hoàn ứng từng người.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Xử lý tình huống</div>
+      <div class="q-text">"Nếu kế toán khách hỏi xin bảng kê tháng rồi, em làm gì?"</div>
+      <div class="q-hint"><strong>Mục tiêu:</strong> nói được các bước — hỏi rõ kỳ nào, xuất file, gửi đúng người, hỏi thêm cần giải thích gì không.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Xử lý tình huống</div>
+      <div class="q-text">"Khách nói hóa đơn tháng này sai số tiền, em xử lý thế nào?"</div>
+      <div class="q-hint"><strong>Mục tiêu:</strong> nói được — không hứa ngay, xác nhận thông tin, phối hợp với kế toán nội bộ, phản hồi lại khách trong vòng X ngày.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Chủ động với khách</div>
+      <div class="q-text">"Sau khi triển khai xong cho 1 công ty, em làm gì tiếp theo?"</div>
+      <div class="q-hint"><strong>Mục tiêu:</strong> nói được — theo dõi sử dụng, gọi CSKH định kỳ, nhắc gia hạn trước khi hết hạn hợp đồng.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Tình huống khó</div>
+      <div class="q-text">"Khách nói nhân viên không biết dùng ứng dụng, em giải quyết thế nào?"</div>
+      <div class="q-hint"><strong>Mục tiêu:</strong> nói được — hỏi rõ vấn đề cụ thể, hướng dẫn lại qua điện thoại hoặc hẹn gặp, gửi tài liệu hướng dẫn.</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label">Câu hỏi mở — tự tin nói dài</div>
+      <div class="q-text">"Kể anh nghe 1 ngày làm việc bình thường của em trông như thế nào?"</div>
+      <div class="q-hint"><strong>Mục tiêu:</strong> nói liên tục 1–2 phút không ngắt quãng. Nội dung không quan trọng bằng sự lưu loát.</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: KỊCH BẢN -->
+  <div id="tab-scripts" class="panel">
+    <p class="section-label">Kịch bản thực tế — luyện đóng vai</p>
+
+    <div class="script-block">
+      <div class="script-title">Kịch bản 1 — Gọi điện giới thiệu lần đầu với HR</div>
+      <div class="script-role">HR khách (người thân đóng vai)</div>
+      <div class="script-line kh">"Alo, tôi nghe. Ai đầu dây vậy?"</div>
+      <div class="script-role">Mình (đọc và tự nhớ dần)</div>
+      <div class="script-line vt">"Dạ anh/chị ơi, em là [tên], đại diện Xanh SM Business. Bên em đang hỗ trợ các doanh nghiệp quản lý chi phí đi lại cho nhân viên qua tài khoản tập trung — anh/chị có 5 phút để em giới thiệu nhanh không ạ?"</div>
+      <div class="script-role">HR khách</div>
+      <div class="script-line kh">"Ừ, nhưng công ty tôi nhân viên ít, cần thiết không?"</div>
+      <div class="script-role">Mình</div>
+      <div class="script-line vt">"Dạ bên em có khách từ 5 nhân viên trở lên là dùng được ạ. Lợi ích chính là anh/chị không cần xử lý hoàn ứng từng người nữa — cuối tháng có bảng kê chi tiết để kế toán hạch toán luôn. Em gửi thông tin qua Zalo/email để anh/chị xem trước được không ạ?"</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-title">Kịch bản 2 — Kế toán hỏi về hóa đơn sai</div>
+      <div class="script-role">Kế toán khách (người thân đóng vai)</div>
+      <div class="script-line kh">"Bạn ơi, tháng này hóa đơn tôi nhận được 12 triệu nhưng bảng kê chỉ có 11 triệu. Chênh nhau 1 triệu là sao?"</div>
+      <div class="script-role">Mình</div>
+      <div class="script-line vt">"Dạ chị ơi, em xin phép xác nhận lại thông tin nhé. Mình đang nói về hóa đơn tháng mấy ạ, và số hóa đơn là bao nhiêu để em kiểm tra cho chính xác?"</div>
+      <div class="script-role">Kế toán khách</div>
+      <div class="script-line kh">"Tháng 5, hóa đơn số 0012345."</div>
+      <div class="script-role">Mình</div>
+      <div class="script-line vt">"Dạ cảm ơn chị. Em sẽ phối hợp với bộ phận kế toán nội bộ kiểm tra ngay hôm nay. Chậm nhất ngày mai em phản hồi chị kết quả cụ thể nhé. Trong lúc chờ, chị có cần em gửi lại bảng kê chi tiết tháng 5 không ạ?"</div>
+    </div>
+
+    <div class="script-block">
+      <div class="script-title">Kịch bản 3 — Nhắc gia hạn hợp đồng</div>
+      <div class="script-role">Admin khách (người thân đóng vai)</div>
+      <div class="script-line kh">"Ừ alo?"</div>
+      <div class="script-role">Mình</div>
+      <div class="script-line vt">"Dạ anh/chị ơi, em là [tên] bên Xanh SM Business đang phụ trách tài khoản của công ty mình. Em gọi để thông báo hợp đồng của công ty mình sắp hết hạn vào cuối tháng 6 — bên mình muốn tiếp tục sử dụng không để em hỗ trợ gia hạn sớm ạ?"</div>
+      <div class="script-role">Admin khách</div>
+      <div class="script-line kh">"À ừ, vẫn dùng tiếp. Mà có thay đổi gì về giá không?"</div>
+      <div class="script-role">Mình</div>
+      <div class="script-line vt">"Dạ giá hiện tại không thay đổi ạ. Em sẽ gửi anh/chị hợp đồng gia hạn qua email để ký — thường mất khoảng 2–3 ngày làm việc. Anh/chị xác nhận email vẫn là [email cũ] không ạ?"</div>
+    </div>
+  </div>
+
+  <!-- TAB 4: TIPS -->
+  <div id="tab-tips" class="panel">
+    <p class="section-label">Cách hỗ trợ nhau hiệu quả nhất</p>
+
+    <div class="tip-block">
+      <div class="tip-block-title">Lịch luyện hàng ngày (15 phút là đủ)</div>
+      <div class="tip-row">
+        <div class="tip-icon ti-am">Sáng</div>
+        <div class="tip-text"><strong>5 phút:</strong> Đọc to 3–5 thẻ thuật ngữ trong tab "Từ điển". Miệng nói thành tiếng — không đọc thầm. Não ghi nhớ qua tai tốt hơn qua mắt.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon ti-pm">Tối</div>
+        <div class="tip-text"><strong>10 phút:</strong> Người thân hỏi 2 câu từ tab "Câu hỏi luyện nói". Lắng nghe — không sửa giữa chừng, đợi nói xong mới góp ý.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon ti-rep">2–3x</div>
+        <div class="tip-text"><strong>Mỗi tuần:</strong> Đóng vai kịch bản 5–10 phút. Sau đó khen điểm nói tốt trước, rồi mới góp ý nhẹ 1 điểm.</div>
+      </div>
+    </div>
+
+    <div class="tip-block">
+      <div class="tip-block-title">Nên và không nên</div>
+      <div class="tip-row">
+        <div class="tip-icon ti-ok">✓</div>
+        <div class="tip-text"><strong>Nên:</strong> Khi người luyện nói ngắt quãng, im lặng chờ — đừng nói hộ. Não cần tự tìm từ để tạo kết nối mới.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon ti-ok">✓</div>
+        <div class="tip-text"><strong>Nên:</strong> Hỏi kể lại điều gì đó đã xảy ra trong ngày — kể chuyện tự nhiên giúp lưu loát hơn học thuộc lòng.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon ti-ok">✓</div>
+        <div class="tip-text"><strong>Nên:</strong> Ghi nhận tiến bộ nhỏ — "hôm nay nói thuật ngữ đó trơn hơn hôm qua rồi đó". Não cần tín hiệu tích cực để ghi nhớ lâu hơn.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon ti-no">✗</div>
+        <div class="tip-text"><strong>Không nên:</strong> Nhắc lại cùng 1 từ liên tục trong 1 buổi — gây áp lực và não bị block thêm.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon ti-no">✗</div>
+        <div class="tip-text"><strong>Không nên:</strong> So sánh với thời điểm trước — câu đó phá vỡ tự tin nhiều hơn bạn nghĩ.</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon ti-no">✗</div>
+        <div class="tip-text"><strong>Không nên:</strong> Luyện quá 20 phút/ngày trong tuần đầu — não mệt sẽ nghịch lại, cần thời gian "ngủ" để consolidate.</div>
+      </div>
+    </div>
+
+    <div class="tip-block">
+      <div class="tip-block-title">Mốc kỳ vọng thực tế trong 1 tháng thử việc</div>
+      <div class="progress-hint">
+        <div class="prog-card">
+          <div class="prog-week">Tuần 1–2</div>
+          <div class="prog-desc">Nhớ được thuật ngữ khi được hỏi thẳng</div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-week">Tuần 3</div>
+          <div class="prog-desc">Dùng được thuật ngữ tự nhiên trong câu nói</div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-week">Tuần 4</div>
+          <div class="prog-desc">Nói kịch bản cơ bản không cần nhìn tài liệu</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Lưu ý quan trọng:</strong> Não phục hồi nhanh nhất trong môi trường an toàn, không bị phán xét. Người đồng hành ở nhà chính là yếu tố lớn nhất giúp phục hồi nhanh hay chậm — không phải app hay tài liệu nào cả.
+    </div>
+  </div>
+
+</div>
+
+<footer>Xanh SM Business Training Kit · Được tạo để hỗ trợ onboarding</footer>
+
+<script>
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
